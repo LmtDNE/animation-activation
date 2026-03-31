@@ -1,0 +1,109 @@
+:root {
+	--pixel-size: 3;
+	--frame-size: 64px;
+	--walk-frame-count: 9;
+	--walk-start-frame: 1;
+	--walk-animation-frames: 8;
+	--walk-sheet-width: 576px;
+	--direction-row: 0;
+}
+
+/* Font utility */
+.m-plus-code-latin-default {
+	font-family: 'M PLUS Code Latin', monospace;
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
+	font-variation-settings: 'wdth' 100;
+}
+
+body {
+	font-family: 'M PLUS Code Latin', monospace;
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
+	font-variation-settings: 'wdth' 100;
+	background: #0f172a;
+	color: #e2e8f0;
+}
+
+.page {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 2rem;
+}
+
+.hero {
+	max-width: 40rem;
+	text-align: center;
+}
+
+.eyebrow {
+	margin-bottom: 0.75rem;
+	font-size: 0.875rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #38bdf8;
+}
+
+.hero h1 {
+	margin-bottom: 1rem;
+	font-size: clamp(2.5rem, 8vw, 5rem);
+	line-height: 1;
+}
+
+.intro {
+	font-size: 1.125rem;
+	line-height: 1.6;
+	color: #cbd5e1;
+}
+
+.character {
+	height: calc(var(--frame-size) * var(--pixel-size));
+	width: calc(var(--frame-size) * var(--pixel-size));
+	overflow: hidden;
+}
+
+/* Adjust the row numbers here if your sheet uses a different order. */
+.character[data-direction='down'] {
+	--direction-row: 0;
+}
+
+.character[data-direction='right'] {
+	--direction-row: 1;
+}
+
+.character[data-direction='up'] {
+	--direction-row: 2;
+}
+
+.character[data-direction='left'] {
+	--direction-row: 3;
+}
+
+.character-spritesheet {
+	width: calc(var(--walk-sheet-width) * var(--pixel-size));
+	max-width: none;
+	image-rendering: pixelated;
+	animation: moveSpritesheet 1s steps(8) infinite;
+}
+
+@keyframes moveSpritesheet {
+	from {
+		transform: translate3d(
+			calc(var(--walk-start-frame) * var(--frame-size) * -1 * var(--pixel-size)),
+			calc(var(--direction-row) * var(--frame-size) * -1 * var(--pixel-size)),
+			0
+		);
+	}
+	to {
+		transform: translate3d(
+			calc(
+				var(--walk-frame-count) * var(--frame-size) * -1 * var(--pixel-size)
+			),
+			calc(var(--direction-row) * var(--frame-size) * -1 * var(--pixel-size)),
+			0
+		);
+	}
+}
